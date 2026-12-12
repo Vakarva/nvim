@@ -6,11 +6,6 @@ function M.setup()
         vim.opt_local.spell = true
         vim.opt_local.spelllang = 'en_us'
     end
-    --
-    -- Word wrapping
-    vim.opt_local.wrap = true
-    vim.opt_local.linebreak = true
-    vim.opt_local.breakindent = true
 end
 
 return M
