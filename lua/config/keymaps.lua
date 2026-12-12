@@ -110,3 +110,12 @@ vim.keymap.set('n', '<C-Up>', '<cmd>resize +2<cr>', { desc = 'Increase Window He
 vim.keymap.set('n', '<C-Down>', '<cmd>resize -2<cr>', { desc = 'Decrease Window Height' })
 vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -2<cr>', { desc = 'Decrease Window Width' })
 vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize +2<cr>', { desc = 'Increase Window Width' })
+for key, direction in pairs({ h = 'Left', j = 'Down', k = 'Up', l = 'Right' }) do
+    vim.keymap.set('n', '<C-' .. key .. '>', function()
+        local win = vim.api.nvim_get_current_win()
+        vim.cmd.wincmd(key)
+        if vim.env.REX_BLOCK and vim.api.nvim_get_current_win() == win then
+            vim.system({ 'rex', 'focus', direction:lower() })
+        end
+    end, { desc = 'Go to ' .. direction .. ' Window or Rex Pane' })
+end
